@@ -477,7 +477,7 @@ public:
     }
 
     static Result<ShaderNode*> createWithMenuName(const std::string& name) {
-        std::filesystem::path vertexPath =
+        std::string vertexPath =
             (std::string)CCFileUtils::get()->fullPathForFilename(Mod::get()->expandSpriteName(name + "-vert.glsl").data(), false);
         if (!std::filesystem::exists(vertexPath)) {
             vertexPath =
@@ -485,7 +485,7 @@ public:
         }
 
         bool shouldPatch = false;
-        std::filesystem::path fragmentPath =
+        std::string fragmentPath =
             (std::string)CCFileUtils::get()->fullPathForFilename(Mod::get()->expandSpriteName(name + "-frag.glsl").data(), false);
         if (!std::filesystem::exists(fragmentPath)) {
             shouldPatch = true;
@@ -500,12 +500,12 @@ public:
 
         auto vertexSource = file::readString(vertexPath);
         if (!vertexSource)
-            return Err("failed to read vertex shader at path {}: {}", vertexPath.string(),
+            return Err("failed to read vertex shader at path {}: {}", vertexPath,
                 vertexSource.unwrapErr());
 
         auto fragmentSourceRes = file::readString(fragmentPath);
         if (!fragmentSourceRes)
-            return Err("failed to read fragment shader at path {}: {}", fragmentPath.string(),
+            return Err("failed to read fragment shader at path {}: {}", fragmentPath,
                 fragmentSourceRes.unwrapErr());
         auto fragmentSource = fragmentSourceRes.unwrap();
 
